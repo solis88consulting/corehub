@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T.W. Food & Supply — Order Funnel</title>
+
+  <!-- Google Analytics 4 (GA4) Tracking -->
+  <!-- REPLACE 'G-XXXXXXXXXX' WITH YOUR GA4 MEASUREMENT ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f5f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 650px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+      <iframe
+        id="tally-funnel-frame"
+        data-tally-src="https://tally.so/embed/e5Ml1J?alignLeft=1&hideTitle=0&transparentBackground=1&dynamicHeight=1"
+        loading="lazy"
+        width="100%"
+        height="650"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="T.W. Food & Supply - Order Funnel">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Capture ?source= URL attribution and forward to Tally before embed loads -->
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const source = params.get('source') || 'direct';
+      const iframe = document.getElementById('tally-funnel-frame');
+
+      if (iframe) {
+        const baseSrc = iframe.getAttribute('data-tally-src');
+        const separator = baseSrc.includes('?') ? '&' : '?';
+        iframe.setAttribute('data-tally-src', baseSrc + separator + 'source=' + encodeURIComponent(source));
+      }
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'funnel_view', { traffic_source: source });
+      }
+    })();
+  </script>
+
+  <!-- Load Tally Embed Script AFTER dynamic ?source= parameter is attached -->
+  <script src="https://tally.so/widgets/embed.js"></script>
+
+</body>
+</html>

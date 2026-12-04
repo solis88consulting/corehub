@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CoreHub — Intake &amp; n8n Order Orchestration Pipeline | Solis 88 Consulting</title>
+  <title>CoreHub — Order Funnel &amp; n8n Backend Pipeline | Solis 88 Consulting</title>
 
   <!-- Google Analytics 4 (GA4) Tracking -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6EHBE9924"></script>
@@ -39,7 +39,7 @@
     }
     header, main, footer {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1080px;
     }
     header {
       display: flex;
@@ -53,8 +53,8 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--accent), var(--green));
       color: #0b0f17;
@@ -65,7 +65,12 @@
     }
     h1 { font-size: 1.35rem; letter-spacing: -0.02em; }
     .subtitle { font-size: 0.85rem; color: var(--muted); }
-    .back-link {
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
       color: var(--accent);
       text-decoration: none;
       font-size: 0.88rem;
@@ -74,14 +79,14 @@
       border-radius: 8px;
       background: rgba(18, 24, 38, 0.85);
     }
-    .back-link:hover { border-color: var(--accent); }
+    .nav-link:hover { border-color: var(--accent); }
     .grid-layout {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
       gap: 22px;
       align-items: start;
     }
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .grid-layout { grid-template-columns: 1fr; }
     }
     .card {
@@ -101,13 +106,7 @@
       margin-bottom: 8px;
     }
     h2 { font-size: 1.15rem; margin-bottom: 6px; }
-    .desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
-    .funnel-box {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 14px;
-      overflow: hidden;
-    }
+    .desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
     .attribution-pill {
       display: inline-flex;
       align-items: center;
@@ -118,13 +117,25 @@
       border: 1px solid rgba(52, 211, 153, 0.3);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .funnel-box {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .funnel-box iframe {
+      display: block;
+      width: 100%;
+      min-height: 620px;
+      border: 0;
     }
     .pipeline {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 11px;
+      margin-bottom: 18px;
     }
     .node {
       background: var(--panel-alt);
@@ -139,12 +150,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       font-size: 0.9rem;
       font-weight: 600;
       margin-bottom: 4px;
     }
     .node-type {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -198,19 +211,24 @@
     <div class="brand">
       <div class="logo">CH</div>
       <div>
-        <h1>CoreHub — Order Funnel &amp; n8n Orchestration</h1>
-        <div class="subtitle">T.W. Food &amp; Supply Production Intake + Deterministic Backend Workflow</div>
+        <h1>CoreHub — Order Funnel &amp; n8n Backend Pipeline</h1>
+        <div class="subtitle">T.W. Food &amp; Supply Front-End Intake + Automated n8n Orchestration</div>
       </div>
     </div>
-    <a class="back-link" href="https://solis88consulting.github.io/">← Solis 88 Portfolio</a>
+    <nav class="nav-actions" aria-label="Portfolio Navigation">
+      <a class="nav-link" href="https://solis88consulting.github.io/">← Solis 88 Portfolio</a>
+      <a class="nav-link" href="https://solis88consulting.github.io/tunescape/">Tunescape</a>
+      <a class="nav-link" href="https://github.com/solis88consulting/corehub">Repository</a>
+    </nav>
   </header>
 
   <main class="grid-layout">
+    <!-- Left Column: Live Front-End Tally Funnel -->
     <section class="card">
-      <span class="section-tag">01 • Front-End Capture</span>
+      <span class="section-tag">01 • Front-End Application</span>
       <h2>Live Order &amp; Attribution Funnel</h2>
       <p class="desc">
-        Captures <code>?source=</code> query parameters on page load and passes attribution metadata directly into the embedded Tally intake form.
+        Front-end intake powered by Tally. Reads <code>?source=</code> from the URL on load, forwards attribution into the embedded form, and sends a <code>funnel_view</code> event to GA4.
       </p>
       <div class="attribution-pill">
         Active Attribution Source: <strong id="activeSource">direct</strong>
@@ -218,10 +236,10 @@
       <div class="funnel-box">
         <iframe
           id="tally-funnel-frame"
+          src="https://tally.so/embed/e5Ml1J?alignLeft=1&hideTitle=0&transparentBackground=1&dynamicHeight=1"
           data-tally-src="https://tally.so/embed/e5Ml1J?alignLeft=1&hideTitle=0&transparentBackground=1&dynamicHeight=1"
-          loading="lazy"
           width="100%"
-          height="620"
+          height="650"
           frameborder="0"
           marginheight="0"
           marginwidth="0"
@@ -230,11 +248,12 @@
       </div>
     </section>
 
+    <!-- Right Column: Sanitized n8n Backend & Payload Showcase -->
     <section class="card">
-      <span class="section-tag">02 • n8n Backend Pipeline</span>
-      <h2>Deterministic Automation Architecture</h2>
+      <span class="section-tag">02 • n8n Backend &amp; Payload Showcase</span>
+      <h2>Automated Order Orchestration</h2>
       <p class="desc">
-        Upon submission, Tally dispatches a structured webhook event to a 4-node <strong>n8n</strong> workflow that logs leads, records orders, and sends automated receipts.
+        When a customer submits the Tally funnel, a webhook posts structured payload data to <strong>n8n</strong> to log leads, record orders, and send an automated receipt.
       </p>
 
       <div class="pipeline">
@@ -243,7 +262,7 @@
             <span>1. Page 2 Order Webhook</span>
             <span class="node-type">n8n-nodes-base.webhook (POST)</span>
           </div>
-          <p>Ingests JSON submission payload containing customer fields, selected items, and forwarded <code>query.source</code> attribution.</p>
+          <p>Receives the Tally submission event, customer fields, dessert selection, and forwarded <code>query.source</code> attribution.</p>
         </div>
 
         <div class="node sheets">
@@ -251,7 +270,7 @@
             <span>2. Log Lead to Sheet1</span>
             <span class="node-type">n8n-nodes-base.googleSheets</span>
           </div>
-          <p>Appends Session ID, timestamp, contact info, IG handle, and traffic source to the <em>Drop-offs &amp; VIP Signups</em> sheet via Service Account.</p>
+          <p>Appends Session ID, timestamp, customer contact details, Instagram handle, and traffic source to <em>Drop-offs &amp; VIP Signups</em>.</p>
         </div>
 
         <div class="node sheets">
@@ -259,7 +278,7 @@
             <span>3. Log Order to Sheet</span>
             <span class="node-type">n8n-nodes-base.googleSheets</span>
           </div>
-          <p>Writes structured Order ID, selected dessert items, attribution source, and initial <code>Pending</code> status into <em>Sales Records</em>.</p>
+          <p>Records Order ID, timestamp, customer fields, desserts ordered, traffic source, and initial <code>Pending</code> status in <em>Sales Records</em>.</p>
         </div>
 
         <div class="node gmail">
@@ -267,7 +286,7 @@
             <span>4. Send Order Receipt Gmail</span>
             <span class="node-type">n8n-nodes-base.gmail</span>
           </div>
-          <p>Dispatches an immediate confirmation email with a 6-character order reference and payment instructions.</p>
+          <p>Sends an automated confirmation email containing a 6-character order ID, order details, and payment instructions.</p>
         </div>
       </div>
 
@@ -282,10 +301,10 @@
   </main>
 
   <footer>
-    Architected by Thomas Anthony White • Solis 88 Consulting (Secrets &amp; internal sheet IDs sanitized for public display)
+    Solis 88 Consulting • CoreHub Architecture Showcase (Internal IDs, credentials, and raw workflow exports kept private)
   </footer>
 
-  <!-- Capture ?source= URL attribution and forward to Tally before embed loads -->
+  <!-- Capture ?source= URL attribution, forward to Tally iframe, and send GA4 event -->
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
@@ -298,9 +317,11 @@
       }
 
       if (iframe) {
-        const baseSrc = iframe.getAttribute('data-tally-src');
-        const separator = baseSrc.includes('?') ? '&' : '?';
-        iframe.setAttribute('data-tally-src', baseSrc + separator + 'source=' + encodeURIComponent(source));
+        const rawSrc = iframe.getAttribute('data-tally-src') || iframe.getAttribute('src');
+        const separator = rawSrc.includes('?') ? '&' : '?';
+        const finalUrl = rawSrc + separator + 'source=' + encodeURIComponent(source);
+        iframe.setAttribute('data-tally-src', finalUrl);
+        iframe.setAttribute('src', finalUrl);
       }
 
       if (typeof gtag === 'function') {
@@ -309,7 +330,7 @@
     })();
 
     const snippets = {
-      payload: `// Incoming POST Event from Tally -> n8n Webhook
+      payload: `// Example POST Payload Forwarded to n8n Webhook
 {
   "eventId": "evt_98a71b4c20f",
   "createdAt": "2026-12-04T18:30:00.000Z",
@@ -324,21 +345,26 @@
     ]
   }
 }`,
-      mapping: `// n8n Google Sheets Node Expressions (Sanitized)
+      mapping: `// n8n Google Sheets Node Field Mapping (Sanitized)
 {
   "Order ID": "={{ $json.body.eventId }}",
   "Timestamp": "={{ $json.body.data.createdAt }}",
   "Customer Name": "={{ $('Page 2 Order Webhook').item.json.body.data.fields[0].value }}",
   "Email": "={{ $('Page 2 Order Webhook').item.json.body.data.fields[1].value }}",
+  "Phone Number": "={{ $('Page 2 Order Webhook').item.json.body.data.fields[2].value }}",
+  "Instagram Handle": "={{ $('Page 2 Order Webhook').item.json.body.data.fields[3].value }}",
   "Traffic Source": "={{ $('Page 2 Order Webhook').item.json.body.data.query.source }}",
   "Order Status": "Pending"
 }`,
-      receipt: `// Automated Gmail Node Output
+      receipt: `// Automated Gmail Confirmation Node
 To: {{ $json.body.data.fields[1].value }}
 Subject: Your T.W. Food & Supply Order Confirmation (#{{ $json.body.eventId.slice(-6) }})
 
 Hi {{ $json.body.data.fields[0].value }},
+
 Thank you for supporting T.W. Food & Supply!
+
+Order Details:
 - Desserts: {{ $json.body.data.fields[4].value }}
 - Phone: {{ $json.body.data.fields[2].value }}
 - Instagram: {{ $json.body.data.fields[3].value }}`

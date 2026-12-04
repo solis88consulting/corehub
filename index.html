@@ -1,63 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>T.W. Food & Supply — Order Funnel</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoreHub — Intake &amp; n8n Order Orchestration Pipeline | Solis 88 Consulting</title>
 
   <!-- Google Analytics 4 (GA4) Tracking -->
-  <!-- REPLACE 'G-XXXXXXXXXX' WITH YOUR GA4 MEASUREMENT ID -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6EHBE9924"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
+    gtag('config', 'G-H6EHBE9924');
   </script>
 
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-alt: #0f172a;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f4f5f7;
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100vh;
     }
-    .container {
+    header, main, footer {
       width: 100%;
-      max-width: 650px;
-      padding: 20px;
-      margin: 20px 0;
+      max-width: 1040px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      color: #0b0f17;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+    h1 { font-size: 1.35rem; letter-spacing: -0.02em; }
+    .subtitle { font-size: 0.85rem; color: var(--muted); }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(18, 24, 38, 0.85);
+    }
+    .back-link:hover { border-color: var(--accent); }
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .grid-layout { grid-template-columns: 1fr; }
     }
     .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2 { font-size: 1.15rem; margin-bottom: 6px; }
+    .desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .funnel-box {
       background: #ffffff;
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      padding: 14px;
+      overflow: hidden;
+    }
+    .attribution-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .pipeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .node {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .node.sheets { border-left-color: var(--green); }
+    .node.gmail { border-left-color: var(--purple); }
+    .node-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .node-type {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .node p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--panel-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: #0b0f17;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    pre {
+      background: #070b12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.5;
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="card">
-      <iframe
-        id="tally-funnel-frame"
-        data-tally-src="https://tally.so/embed/e5Ml1J?alignLeft=1&hideTitle=0&transparentBackground=1&dynamicHeight=1"
-        loading="lazy"
-        width="100%"
-        height="650"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0"
-        title="T.W. Food & Supply - Order Funnel">
-      </iframe>
+  <header>
+    <div class="brand">
+      <div class="logo">CH</div>
+      <div>
+        <h1>CoreHub — Order Funnel &amp; n8n Orchestration</h1>
+        <div class="subtitle">T.W. Food &amp; Supply Production Intake + Deterministic Backend Workflow</div>
+      </div>
     </div>
-  </div>
+    <a class="back-link" href="https://solis88consulting.github.io/">← Solis 88 Portfolio</a>
+  </header>
+
+  <main class="grid-layout">
+    <section class="card">
+      <span class="section-tag">01 • Front-End Capture</span>
+      <h2>Live Order &amp; Attribution Funnel</h2>
+      <p class="desc">
+        Captures <code>?source=</code> query parameters on page load and passes attribution metadata directly into the embedded Tally intake form.
+      </p>
+      <div class="attribution-pill">
+        Active Attribution Source: <strong id="activeSource">direct</strong>
+      </div>
+      <div class="funnel-box">
+        <iframe
+          id="tally-funnel-frame"
+          data-tally-src="https://tally.so/embed/e5Ml1J?alignLeft=1&hideTitle=0&transparentBackground=1&dynamicHeight=1"
+          loading="lazy"
+          width="100%"
+          height="620"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="T.W. Food & Supply - Order Funnel">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="section-tag">02 • n8n Backend Pipeline</span>
+      <h2>Deterministic Automation Architecture</h2>
+      <p class="desc">
+        Upon submission, Tally dispatches a structured webhook event to a 4-node <strong>n8n</strong> workflow that logs leads, records orders, and sends automated receipts.
+      </p>
+
+      <div class="pipeline">
+        <div class="node">
+          <div class="node-header">
+            <span>1. Page 2 Order Webhook</span>
+            <span class="node-type">n8n-nodes-base.webhook (POST)</span>
+          </div>
+          <p>Ingests JSON submission payload containing customer fields, selected items, and forwarded <code>query.source</code> attribution.</p>
+        </div>
+
+        <div class="node sheets">
+          <div class="node-header">
+            <span>2. Log Lead to Sheet1</span>
+            <span class="node-type">n8n-nodes-base.googleSheets</span>
+          </div>
+          <p>Appends Session ID, timestamp, contact info, IG handle, and traffic source to the <em>Drop-offs &amp; VIP Signups</em> sheet via Service Account.</p>
+        </div>
+
+        <div class="node sheets">
+          <div class="node-header">
+            <span>3. Log Order to Sheet</span>
+            <span class="node-type">n8n-nodes-base.googleSheets</span>
+          </div>
+          <p>Writes structured Order ID, selected dessert items, attribution source, and initial <code>Pending</code> status into <em>Sales Records</em>.</p>
+        </div>
+
+        <div class="node gmail">
+          <div class="node-header">
+            <span>4. Send Order Receipt Gmail</span>
+            <span class="node-type">n8n-nodes-base.gmail</span>
+          </div>
+          <p>Dispatches an immediate confirmation email with a 6-character order reference and payment instructions.</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="showTab('payload', this)">Webhook Payload</button>
+        <button type="button" class="tab-btn" onclick="showTab('mapping', this)">n8n Expression Mapping</button>
+        <button type="button" class="tab-btn" onclick="showTab('receipt', this)">Gmail Receipt Template</button>
+      </div>
+
+      <pre id="codeDisplay"></pre>
+    </section>
+  </main>
+
+  <footer>
+    Architected by Thomas Anthony White • Solis 88 Consulting (Secrets &amp; internal sheet IDs sanitized for public display)
+  </footer>
 
   <!-- Capture ?source= URL attribution and forward to Tally before embed loads -->
   <script>
@@ -65,6 +291,11 @@
       const params = new URLSearchParams(window.location.search);
       const source = params.get('source') || 'direct';
       const iframe = document.getElementById('tally-funnel-frame');
+      const sourceLabel = document.getElementById('activeSource');
+
+      if (sourceLabel) {
+        sourceLabel.textContent = source;
+      }
 
       if (iframe) {
         const baseSrc = iframe.getAttribute('data-tally-src');
@@ -76,6 +307,50 @@
         gtag('event', 'funnel_view', { traffic_source: source });
       }
     })();
+
+    const snippets = {
+      payload: `// Incoming POST Event from Tally -> n8n Webhook
+{
+  "eventId": "evt_98a71b4c20f",
+  "createdAt": "2026-12-04T18:30:00.000Z",
+  "data": {
+    "query": { "source": "instagram_bio" },
+    "fields": [
+      { "label": "Customer Name", "value": "Jordan Taylor" },
+      { "label": "Email", "value": "jordan@example.com" },
+      { "label": "Phone", "value": "(555) 234-5678" },
+      { "label": "IG Handle", "value": "@jordantaylor" },
+      { "label": "Desserts", "value": "Banana Pudding Tray (Large)" }
+    ]
+  }
+}`,
+      mapping: `// n8n Google Sheets Node Expressions (Sanitized)
+{
+  "Order ID": "={{ $json.body.eventId }}",
+  "Timestamp": "={{ $json.body.data.createdAt }}",
+  "Customer Name": "={{ $('Page 2 Order Webhook').item.json.body.data.fields[0].value }}",
+  "Email": "={{ $('Page 2 Order Webhook').item.json.body.data.fields[1].value }}",
+  "Traffic Source": "={{ $('Page 2 Order Webhook').item.json.body.data.query.source }}",
+  "Order Status": "Pending"
+}`,
+      receipt: `// Automated Gmail Node Output
+To: {{ $json.body.data.fields[1].value }}
+Subject: Your T.W. Food & Supply Order Confirmation (#{{ $json.body.eventId.slice(-6) }})
+
+Hi {{ $json.body.data.fields[0].value }},
+Thank you for supporting T.W. Food & Supply!
+- Desserts: {{ $json.body.data.fields[4].value }}
+- Phone: {{ $json.body.data.fields[2].value }}
+- Instagram: {{ $json.body.data.fields[3].value }}`
+    };
+
+    function showTab(key, btn) {
+      document.getElementById('codeDisplay').textContent = snippets[key];
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    showTab('payload');
   </script>
 
   <!-- Load Tally Embed Script AFTER dynamic ?source= parameter is attached -->
